@@ -142,7 +142,7 @@ proc startDiscovering*(disco: ServiceDiscovery, serviceId: string): bool =
 
   disco.rtManager.addService(
     serviceHash, disco.rtable, disco.config.replication, disco.discoConfig.bucketsCount,
-    Interest,
+    Interest, disco.rtable.selfId,
   )
 
 proc stopDiscovering*(disco: ServiceDiscovery, serviceId: string) =
@@ -160,7 +160,7 @@ proc lookup*(
 
   discard disco.rtManager.addService(
     serviceId, disco.rtable, disco.config.replication, disco.discoConfig.bucketsCount,
-    Interest,
+    Interest, disco.rtable.selfId,
   )
 
   let searchTable = disco.rtManager.getTable(serviceId).valueOr:

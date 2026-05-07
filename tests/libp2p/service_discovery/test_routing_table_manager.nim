@@ -38,7 +38,7 @@ suite "ServiceRoutingTableManager":
 
     check:
       manager.addService(
-        serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+        serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
       )
       manager.count() == 1
       manager.hasService(serviceId)
@@ -49,10 +49,10 @@ suite "ServiceRoutingTableManager":
     let mainRt = RoutingTable.new(makeKey(0))
 
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
     let addedAgain = manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
 
     check:
@@ -65,10 +65,10 @@ suite "ServiceRoutingTableManager":
     let mainRt = RoutingTable.new(makeKey(0))
 
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
     let upgraded = manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Provided
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Provided, mainRt.selfId
     )
 
     check:
@@ -84,7 +84,7 @@ suite "ServiceRoutingTableManager":
     let manager = ServiceRoutingTableManager.new()
     let serviceId = makeServiceId(3)
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
 
     let table = manager.getTable(serviceId).get()
@@ -101,7 +101,7 @@ suite "ServiceRoutingTableManager":
     let mainRt = RoutingTable.new(makeKey(0))
 
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
     manager.removeService(serviceId, Interest)
 
@@ -115,10 +115,10 @@ suite "ServiceRoutingTableManager":
     let mainRt = RoutingTable.new(makeKey(0))
 
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Provided
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Provided, mainRt.selfId
     )
     check manager.serviceStatus[serviceId] == Both
 
@@ -134,10 +134,10 @@ suite "ServiceRoutingTableManager":
     let mainRt = RoutingTable.new(makeKey(0))
 
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Provided
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Provided, mainRt.selfId
     )
     check manager.serviceStatus[serviceId] == Both
 
@@ -160,7 +160,7 @@ suite "ServiceRoutingTableManager":
     let mainRt = RoutingTable.new(makeKey(0))
 
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Provided
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Provided, mainRt.selfId
     )
 
     check manager.getTable(serviceId).isSome()
@@ -178,7 +178,7 @@ suite "ServiceRoutingTableManager":
     let mainRt = RoutingTable.new(selfId)
 
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
 
     let peerKey = makeKey(2)
@@ -205,13 +205,13 @@ suite "ServiceRoutingTableManager":
     let mainRt = RoutingTable.new(makeKey(0))
 
     check manager.addService(
-      makeKey(1), mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      makeKey(1), mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
     check manager.addService(
-      makeKey(2), mainRt, DefaultReplication, DefaultMaxBuckets, Provided
+      makeKey(2), mainRt, DefaultReplication, DefaultMaxBuckets, Provided, mainRt.selfId
     )
     check manager.addService(
-      makeKey(3), mainRt, DefaultReplication, DefaultMaxBuckets, Both
+      makeKey(3), mainRt, DefaultReplication, DefaultMaxBuckets, Both, mainRt.selfId
     )
 
     check manager.count() == 3
@@ -223,7 +223,7 @@ suite "ServiceRoutingTableManager":
 
     for id in ids:
       check manager.addService(
-        id, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+        id, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
       )
 
     check manager.serviceIds().toHashSet() == ids.toHashSet()
@@ -233,10 +233,10 @@ suite "ServiceRoutingTableManager":
     let mainRt = RoutingTable.new(makeKey(0))
 
     check manager.addService(
-      makeKey(1), mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      makeKey(1), mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
     check manager.addService(
-      makeKey(2), mainRt, DefaultReplication, DefaultMaxBuckets, Provided
+      makeKey(2), mainRt, DefaultReplication, DefaultMaxBuckets, Provided, mainRt.selfId
     )
 
     manager.clear()
@@ -268,7 +268,7 @@ suite "ServiceRoutingTableManager - refreshAllTables":
     let serviceId = makeServiceId(1)
     let mainRt = RoutingTable.new(makeKey(2))
     check manager.addService(
-      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
 
     await manager.refreshAllTables(kad)
@@ -288,7 +288,7 @@ suite "ServiceRoutingTableManager - refreshAllTables":
     let serviceIds = @[makeKey(1), makeKey(2), makeKey(3)]
     for id in serviceIds:
       check manager.addService(
-        id, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+        id, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
       )
 
     await manager.refreshAllTables(kad)
@@ -308,10 +308,10 @@ suite "ServiceRoutingTableManager - refreshAllTables":
     let kept = makeKey(1)
     let removed = makeKey(2)
     check manager.addService(
-      kept, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      kept, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
     check manager.addService(
-      removed, mainRt, DefaultReplication, DefaultMaxBuckets, Interest
+      removed, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
     )
     manager.removeService(removed, Interest)
 
@@ -323,3 +323,23 @@ suite "ServiceRoutingTableManager - refreshAllTables":
       kad.findNodeCalls.len == 2
       kad.findNodeCalls[1] == kept
       removed notin kad.findNodeCalls
+
+  test "addService does not seed local node into service table":
+    let selfId = makeKey(0)
+    let peer1 = makeKey(1)
+    let peer2 = makeKey(2)
+    let mainRt = makeMainTable(selfId, @[peer1, peer2])
+
+    let manager = ServiceRoutingTableManager.new()
+    let serviceId = makeServiceId(3)
+    check manager.addService(
+      serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
+    )
+
+    let table = manager.getTable(serviceId).get()
+    let peers = table.allKeys()
+
+    check:
+      selfId notin peers  # local node must not be seeded
+      peer1 in peers
+      peer2 in peers
