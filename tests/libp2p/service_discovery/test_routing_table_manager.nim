@@ -38,7 +38,8 @@ suite "ServiceRoutingTableManager":
 
     check:
       manager.addService(
-        serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest, mainRt.selfId
+        serviceId, mainRt, DefaultReplication, DefaultMaxBuckets, Interest,
+        mainRt.selfId,
       )
       manager.count() == 1
       manager.hasService(serviceId)
@@ -340,6 +341,6 @@ suite "ServiceRoutingTableManager - refreshAllTables":
     let peers = table.allKeys()
 
     check:
-      selfId notin peers  # local node must not be seeded
+      selfId notin peers # local node must not be seeded
       peer1 in peers
       peer2 in peers

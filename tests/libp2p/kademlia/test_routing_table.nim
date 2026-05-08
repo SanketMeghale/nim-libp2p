@@ -173,11 +173,9 @@ suite "KadDHT Routing Table":
     let selfId = testKey(0)
     let localNodeId = testKey(99)
     let peer = testKey(1)
-    var rt = RoutingTable.new(
-      selfId, localNodeId = Opt.some(localNodeId)
-    )
+    var rt = RoutingTable.new(selfId, localNodeId = Opt.some(localNodeId))
 
     check:
-      not rt.insert(localNodeId)  # localNodeId is rejected
-      rt.insert(peer)             # other peers are accepted
-      rt.insert(selfId)           # selfId is accepted (it's not localNodeId)
+      not rt.insert(localNodeId) # localNodeId is rejected
+      not rt.insert(selfId) # selfId is rejected
+      rt.insert(peer) # other peers are accepted
